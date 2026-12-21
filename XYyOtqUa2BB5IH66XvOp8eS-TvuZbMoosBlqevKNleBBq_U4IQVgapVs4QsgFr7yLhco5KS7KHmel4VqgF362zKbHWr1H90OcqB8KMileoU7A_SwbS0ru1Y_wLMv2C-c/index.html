@@ -11,6 +11,7 @@ body{display:flex;align-items:center;justify-content:center}
 video{width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:pointer;-webkit-tap-highlight-color:transparent;display:none}
 #c{color:#8a86b8;font:14px/1.4 system-ui,sans-serif;letter-spacing:.08em}
 </style></head><body>
+<div id="s" style="display:none;position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;color:#cfc9ff;font:13px system-ui,sans-serif;letter-spacing:.06em;opacity:.85;pointer-events:none;text-shadow:0 1px 4px #000">&#9834; toca para activar el sonido</div>
 <div id="c" aria-live="polite">&#9825;</div>
 <video id="v" muted loop playsinline webkit-playsinline preload="auto"></video>
 <script>
@@ -27,7 +28,8 @@ video{width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:pointer;-
     v.src=URL.createObjectURL(new Blob([vd],{type:'video/mp4'}));
     v.style.display='block';document.getElementById('c').style.display='none';
     v.play().catch(()=>{});
-    v.addEventListener('click',()=>{v.currentTime=0;v.play()});
+    const s=document.getElementById('s');s.style.display='block';
+    v.addEventListener('click',()=>{if(v.muted){v.muted=false;s.style.display='none'}v.currentTime=0;v.play().catch(()=>{})});
   }catch(e){document.getElementById('c').textContent=''}
 })();
 </script></body></html>
