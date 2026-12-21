@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07061a">
+<title>Para ti</title>
+<style>
+html,body{margin:0;height:100%;background:#07061a;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+video{width:100vw;height:100vh;height:100dvh;object-fit:contain;cursor:pointer;-webkit-tap-highlight-color:transparent;display:none}
+#c{color:#8a86b8;font:14px/1.4 system-ui,sans-serif;letter-spacing:.08em}
+</style></head><body>
+<div id="c" aria-live="polite">&#9825;</div>
+<video id="v" muted loop playsinline webkit-playsinline preload="auto"></video>
+<script>
+(async()=>{
+  const u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const h=location.hash.slice(1);
+  if(!h){document.getElementById('c').textContent='';return}
+  try{
+    const k=await crypto.subtle.importKey('raw',u(h),'AES-GCM',false,['decrypt']);
+    const des=async n=>{const b=new Uint8Array(await (await fetch(n,{cache:'no-store'})).arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))};
+    const [p,vd]=await Promise.all([des('p.bin'),des('v.bin')]);
+    const v=document.getElementById('v');
+    v.poster=URL.createObjectURL(new Blob([p],{type:'image/jpeg'}));
+    v.src=URL.createObjectURL(new Blob([vd],{type:'video/mp4'}));
+    v.style.display='block';document.getElementById('c').style.display='none';
+    v.play().catch(()=>{});
+    v.addEventListener('click',()=>{v.currentTime=0;v.play()});
+  }catch(e){document.getElementById('c').textContent=''}
+})();
+</script></body></html>
